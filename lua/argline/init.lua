@@ -1,10 +1,11 @@
 local arglist = require("argline.arglist")
 local display = require("argline.display")
+local tabs = require("argline.tabs")
 
 return {
-    new_tab = arglist.new_tab,
-    next_tab = arglist.next_tab,
-    previous_tab = arglist.previous_tab,
+    new_tab = tabs.new_tab,
+    next_tab = tabs.next_tab,
+    previous_tab = tabs.previous_tab,
     add_file_to_arglist = arglist.add_file_to_arglist,
     go_to_next_arg = arglist.go_to_next_arg,
     remove_arg = arglist.remove_arg,
