@@ -8,6 +8,14 @@ vim.api.nvim_create_user_command("Argline", argline.args_or_empty, {
     desc = "Display the arglist",
 })
 
+vim.api.nvim_create_user_command("ArglineTabNext", argline.next_tab, {
+    desc = "Next tab",
+})
+
+vim.api.nvim_create_user_command("ArglineTabPrevious", argline.previous_tab, {
+    desc = "Previous tab",
+})
+
 vim.api.nvim_create_user_command("ArglineAdd", function()
     argline.add_file_to_arglist(vim.fn.getcwd())
 end, {
@@ -41,6 +49,14 @@ vim.api.nvim_create_user_command("ArglineNewTab", argline.new_tab, {
 -- mappings
 
 vim.keymap.set("n", "<Plug>(Argline)", argline.args_or_empty, {
+    desc = "Display the arglist",
+})
+
+vim.keymap.set("n", "<Plug>(ArglineTabNext)", argline.next_tab, {
+    desc = "Display the arglist",
+})
+
+vim.keymap.set("n", "<Plug>(ArglineTabPrevious)", argline.previous_tab, {
     desc = "Display the arglist",
 })
 

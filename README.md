@@ -60,4 +60,6 @@ map("n", "<M-C>", "<Plug>(ArglineRestore)", { desc = "Restore argument" })
 map("n", "<M-f>", "<Plug>(ArglineNext)", { desc = "Next argument" })
 map("n", "<M-l>", "<Plug>(Argline)", { desc = "Display arglist" })
 map("n", "<M-t>", "<Plug>(ArglineNewTab)", { desc = "New tab with empty arglist" })
+map("n", "<M-j>", "<Plug>(ArglineTabNext)", { desc = "go next tab" })
+map("n", "<M-k>", "<Plug>(ArglineTabPrevious)", { desc = "go previous tab" })
 ```
