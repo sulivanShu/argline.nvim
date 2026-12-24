@@ -1,0 +1,10 @@
+:Argline	argline.txt	/*:Argline*
+:ArglineAdd	argline.txt	/*:ArglineAdd*
+:ArglineNext	argline.txt	/*:ArglineNext*
+:ArglinePrev	argline.txt	/*:ArglinePrev*
+<Plug>(ArglineNext)	argline.txt	/*<Plug>(ArglineNext)*
+argline-commands	argline.txt	/*argline-commands*
+argline-contents	argline.txt	/*argline-contents*
+argline-intro	argline.txt	/*argline-intro*
+argline-mappings	argline.txt	/*argline-mappings*
+argline.txt	argline.txt	/*argline.txt*

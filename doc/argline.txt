@@ -1,0 +1,37 @@
+*argline.txt*    Manage the Neovim argument list.
+
+==============================================================================
+CONTENTS                                                    *argline-contents*
+
+1. Introduction ........................................... |argline-intro|
+2. Commands ............................................... |argline-commands|
+3. Mappings ............................................... |argline-mappings|
+
+==============================================================================
+INTRODUCTION                                                *argline-intro*
+
+Argline provides commands to manage the argument list.
+
+==============================================================================
+COMMANDS                                                    *argline-commands*
+
+:Argline                                                    *:Argline*
+    Open the argument list picker.
+
+:ArglineAdd                                                 *:ArglineAdd*
+    Add files to the argument list.
+
+:ArglineNext                                                *:ArglineNext*
+    Move to the next argument.
+
+:ArglinePrev                                                *:ArglinePrev*
+    Move to the previous argument.
+
+==============================================================================
+MAPPINGS                                                    *argline-mappings*
+
+<Plug>(ArglineNext)                                         *<Plug>(ArglineNext)*
+    Move to the next argument.
+
+==============================================================================
+vim:tw=78:ts=8:ft=help:norl:
