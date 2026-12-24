@@ -55,6 +55,24 @@ function M.snacks(directory, on_select)
     })
 end
 
+function M.ui_select(directory, on_select)
+    local files = vim.fs.find(function()
+        return true
+    end, {
+        path = vim.fs.normalize(directory),
+        type = "file",
+        limit = 10000,
+    })
+
+    vim.ui.select(files, {
+        prompt = "Select a file:",
+    }, function(choice)
+        if choice then
+            on_select(choice)
+        end
+    end)
+end
+
 local available_pickers = {
     { name = "snacks", fn = M.snacks },
     { name = "mini.pick", fn = M.minipick },
@@ -76,7 +94,7 @@ function M.select(directory, on_select, picker)
         end
     end
 
-    vim.notify("No picker available. Use :args, :argadd or :argedit.", vim.log.levels.ERROR)
+    M.ui_select(directory, on_select)
 end
 
 return M
