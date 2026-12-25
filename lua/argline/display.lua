@@ -1,6 +1,7 @@
 local M = {}
 
 function M.pretty_args()
+    vim.cmd.redraw()
     local ok, MiniIcons = pcall(require, "mini.icons")
     vim.api.nvim_set_hl(0, "CurrentArg", { reverse = true })
 
@@ -24,7 +25,10 @@ function M.pretty_args()
         })
     end
 
+    local more = vim.o.more
+    vim.o.more = false
     vim.api.nvim_echo(chunks, false, {})
+    vim.o.more = more
 end
 
 function M.clean_previous_message()
