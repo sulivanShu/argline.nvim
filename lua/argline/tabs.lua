@@ -21,4 +21,21 @@ function M.previous_tab()
     display.pretty_args()
 end
 
+function M.move_tab(forward)
+    assert(type(forward) == "boolean", "forward must be a boolean")
+
+    local current = vim.fn.tabpagenr()
+    local count = vim.fn.tabpagenr("$")
+
+    local target
+    if forward then
+        target = (current == count and "0") or "+"
+    else
+        target = (current == 1 and "$") or "-"
+    end
+
+    vim.api.nvim_cmd({ cmd = "tabmove", args = { target } }, {})
+    display.pretty_args()
+end
+
 return M

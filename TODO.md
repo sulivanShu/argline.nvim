@@ -1,3 +1,3 @@
 # TODO
 
-- Add commands to move tabs and reorder arguments.
+- Restore the last closed tab.

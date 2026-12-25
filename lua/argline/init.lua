@@ -3,6 +3,8 @@ local display = require("argline.display")
 local tabs = require("argline.tabs")
 
 return {
+    move_tab = tabs.move_tab,
+    move_arg = arglist.move_arg,
     new_tab = tabs.new_tab,
     next_tab = tabs.next_tab,
     previous_tab = tabs.previous_tab,
