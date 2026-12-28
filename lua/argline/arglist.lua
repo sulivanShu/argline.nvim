@@ -107,8 +107,8 @@ function M.go_to_next_arg(forward)
 end
 
 function M.remove_arg()
-    local win = vim.api.nvim_get_current_win()
-    local ok, removed = pcall(vim.api.nvim_win_get_var, win, "removed_args")
+    local tab = vim.api.nvim_get_current_tabpage()
+    local ok, removed = pcall(vim.api.nvim_tabpage_get_var, tab, "removed_args")
     if not ok then
         removed = {}
     end
@@ -117,22 +117,22 @@ function M.remove_arg()
         table.insert(removed, name)
         vim.cmd.argdelete(name)
         M.go_to_next_arg(false)
-        vim.api.nvim_win_set_var(win, "removed_args", removed)
+        vim.api.nvim_tabpage_set_var(tab, "removed_args", removed)
     else
         vim.notify("Last arg, type ZZ to close the window", vim.log.levels.INFO)
     end
 end
 
 function M.restore_arg()
-    local win = vim.api.nvim_get_current_win()
-    local ok, removed = pcall(vim.api.nvim_win_get_var, win, "removed_args")
+    local tab = vim.api.nvim_get_current_tabpage()
+    local ok, removed = pcall(vim.api.nvim_tabpage_get_var, tab, "removed_args")
     if not ok or #removed == 0 then
         return
     end
     local last = removed[#removed]
     vim.cmd.argedit(last)
     table.remove(removed)
-    vim.api.nvim_win_set_var(win, "removed_args", removed)
+    vim.api.nvim_tabpage_set_var(tab, "removed_args", removed)
     vim.cmd.argdedupe()
     display.pretty_args()
 end
